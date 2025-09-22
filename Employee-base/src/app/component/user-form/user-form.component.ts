@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators, ReactiveFormsModule, FormGroup } from '@angular/forms';
+import {
+  FormBuilder,
+  Validators,
+  ReactiveFormsModule,
+  FormGroup,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../services/user.service';
@@ -10,7 +15,7 @@ import { User } from '../../models/user';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './user-form.component.html',
-  styleUrls: ['./user-form.component.css']
+  styleUrls: ['./user-form.component.css'],
 })
 export class UserFormComponent implements OnInit {
   userForm: FormGroup;
@@ -28,7 +33,7 @@ export class UserFormComponent implements OnInit {
       first_name: ['', Validators.required],
       last_name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      image: ['']
+      image: [''],
     });
   }
 
@@ -51,7 +56,7 @@ export class UserFormComponent implements OnInit {
       error: (err) => {
         console.error('Error al cargar el usuario:', err);
         this.router.navigate(['/home']);
-      }
+      },
     });
   }
 
@@ -62,16 +67,23 @@ export class UserFormComponent implements OnInit {
     }
 
     const userData: User = this.userForm.value;
-    const operation = this.isEditMode && this.userId
-      ? this.userService.updateUser(this.userId, userData)
-      : this.userService.createUser(userData);
+    const operation =
+      this.isEditMode && this.userId
+        ? this.userService.updateUser(this.userId, userData)
+        : this.userService.createUser(userData);
 
     operation.subscribe({
       next: () => {
-        console.log(`Usuario ${this.isEditMode ? 'actualizado' : 'creado'} con éxito`);
+        console.log(
+          `Usuario ${this.isEditMode ? 'actualizado' : 'creado'} con éxito`
+        );
         this.router.navigate(['/home']);
       },
-      error: (err) => console.error(`Error al ${this.isEditMode ? 'actualizar' : 'crear'} el usuario:`, err)
+      error: (err) =>
+        console.error(
+          `Error al ${this.isEditMode ? 'actualizar' : 'crear'} el usuario:`,
+          err
+        ),
     });
   }
 
